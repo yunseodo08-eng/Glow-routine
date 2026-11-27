@@ -841,11 +841,13 @@ function renderRoutine(){
 }
 
 function updateCounts(){
+  const mini = document.body.classList.contains('mini');
   ROUTINE.forEach(gr => {
     const el = document.querySelector('.cnt[data-cnt="'+gr.g+'"]');
     if(!el) return;
-    const done = gr.items.filter(i => isDone(i.id)).length;
-    el.textContent = done + '/' + gr.items.length;
+    const items = mini ? gr.items.filter(i => i.core) : gr.items;
+    const done = items.filter(i => isDone(i.id)).length;
+    el.textContent = done + '/' + items.length;
   });
 }
 
@@ -914,6 +916,7 @@ function applyMode(m){
   document.body.classList.toggle('mini', m === 'mini');
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   saveJSON(LS.mode, m);
+  updateCounts();
   updateProgress();
 }
 document.querySelectorAll('.modes button').forEach(b => {
